@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extinción de dominio · Presentación</title>
+<style>
+  :root{
+    /* Identidad Schütte & Delsol: verde inglés #002D10 */
+    --navy:#002D10; --navy-soft:#0C4A24; --navy-deep:#001E0A;
+    --borgona:#7A2E3A; --borgona-deep:#5E1F28;
+    --gold:#A98A44; --gold-soft:#C6A961;
+    --ink:#1E2620; --slate:#566159; --mist:#EDF1EC; --mist2:#DFE7DE;
+    --paper:#FFFFFF; --green:#1F6B45; --red:#8A2B2B;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+    --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--mist);line-height:1.6}
+  ::selection{background:var(--gold-soft);color:var(--navy-deep)}
+
+  /* ---------- Top bar ---------- */
+  header.topbar{
+    position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;
+    box-shadow:0 2px 14px rgba(0,30,10,.28)
+  }
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:.85rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  .brand{font-family:var(--serif);font-weight:700;letter-spacing:.14em;font-size:.9rem;color:#fff}
+  .brand span{color:var(--gold-soft)}
+  .brand-logo{height:46px;width:46px;border-radius:8px;object-fit:cover;display:block}
+  .confmark{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#AEB9CE;border:1px solid #3a4d75;border-radius:4px;padding:.28rem .55rem}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{background:var(--navy-deep);position:sticky;top:0;z-index:40}
+  .tabs-inner{max-width:1180px;margin:0 auto;display:flex;gap:.2rem;padding:0 1rem;overflow-x:auto}
+  .tab{
+    appearance:none;border:0;background:transparent;color:#C6D0E4;font-family:var(--sans);
+    font-size:.82rem;font-weight:600;letter-spacing:.02em;padding:.95rem 1.05rem;cursor:pointer;
+    border-bottom:3px solid transparent;white-space:nowrap;transition:.18s;display:flex;align-items:center;gap:.5rem
+  }
+  .tab .num{font-family:var(--serif);font-size:.72rem;color:var(--gold-soft);opacity:.85}
+  .tab:hover{color:#fff;background:rgba(255,255,255,.04)}
+  .tab.active{color:#fff;border-bottom-color:var(--gold)}
+  .tab:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px}
+
+  /* ---------- Panels ---------- */
+  main{max-width:1180px;margin:0 auto;padding:2.4rem 1.4rem 4rem}
+  .panel{display:none;animation:fade .4s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.panel.active{animation:none}}
+
+  .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--borgona);font-weight:700;margin-bottom:.6rem}
+  h1.display{font-family:var(--serif);font-size:2.5rem;line-height:1.12;color:var(--navy);font-weight:700;margin-bottom:.8rem;letter-spacing:-.01em}
+  h2.section{font-family:var(--serif);font-size:1.7rem;color:var(--navy);font-weight:700;margin:2.2rem 0 1rem;letter-spacing:-.01em}
+  h3.sub{font-family:var(--sans);font-size:1.05rem;color:var(--navy-soft);font-weight:700;margin:1.4rem 0 .5rem}
+  p.lead{font-size:1.12rem;color:var(--slate);max-width:60ch;margin-bottom:1.4rem}
+  p{margin-bottom:.9rem;max-width:70ch}
+  strong{color:var(--navy)}
+  .accent{color:var(--borgona);font-weight:700}
+
+  /* hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-soft) 100%);color:#fff;border-radius:16px;padding:3rem 2.6rem;position:relative;overflow:hidden;margin-bottom:2rem}
+  .hero::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(122,46,58,.34);top:-90px;right:-70px}
+  .hero::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(12,74,36,.6);bottom:-80px;right:120px}
+  .hero .eyebrow{color:var(--gold-soft)}
+  .hero h1{color:#fff;position:relative;z-index:2}
+  .hero p{color:#CFD8E8;position:relative;z-index:2;max-width:58ch}
+  .hero .q{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:#fff;border-left:3px solid var(--gold);padding-left:1.1rem;margin-top:1.6rem;position:relative;z-index:2;max-width:56ch}
+
+  /* cards */
+  .grid{display:grid;gap:1.1rem;margin:1.4rem 0}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:820px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
+  .card{background:var(--paper);border-radius:12px;padding:1.4rem 1.3rem;box-shadow:0 3px 14px rgba(0,45,16,.09);border-top:4px solid var(--navy-soft)}
+  .card.gold{border-top-color:var(--gold)}
+  .card.borgona{border-top-color:var(--borgona)}
+  .card.green{border-top-color:var(--green)}
+  .card h4{font-family:var(--serif);font-size:1.15rem;color:var(--navy);margin-bottom:.3rem}
+  .card .tagline{font-size:.78rem;color:var(--slate);font-style:italic;margin-bottom:.7rem}
+  .card p{font-size:.92rem;margin-bottom:.55rem}
+  .kv{font-size:.9rem;margin-bottom:.5rem}
+  .kv b{color:var(--borgona)}
+
+  /* status chips */
+  .chip{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.24rem .55rem;border-radius:20px;vertical-align:middle}
+  .chip.ok{background:#E4F0E9;color:var(--green)}
+  .chip.warn{background:#FBF1DE;color:#8A6D2E}
+  .chip.rev{background:#F6E9EB;color:var(--borgona)}
+
+  /* callout */
+  .callout{border-radius:12px;padding:1.2rem 1.3rem;margin:1.4rem 0;font-size:.95rem}
+  .callout.tesis{background:linear-gradient(120deg,#F6EDEE,#fff);border-left:4px solid var(--borgona)}
+  .callout.note{background:#F4F7FB;border-left:4px solid var(--navy-soft)}
+  .callout.caution{background:#FBF6E9;border-left:4px solid var(--gold)}
+  .callout .label{font-weight:700;color:var(--navy);display:block;margin-bottom:.3rem;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+
+  /* timeline */
+  .tl{position:relative;margin:1.8rem 0;padding-left:0}
+  .tl-line{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  @media(max-width:820px){.tl-line{grid-template-columns:1fr}}
+  .tl-item{background:var(--paper);border-radius:10px;padding:1.1rem;box-shadow:0 3px 12px rgba(0,45,16,.09);position:relative;border-top:3px solid var(--navy-soft)}
+  .tl-item .date{font-family:var(--serif);font-weight:700;color:var(--borgona);font-size:1.05rem;margin-bottom:.35rem}
+  .tl-item p{font-size:.86rem;margin:0}
+
+  /* comparison table */
+  table.cmp{width:100%;border-collapse:collapse;margin:1.3rem 0;background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 3px 14px rgba(0,45,16,.09);font-size:.9rem}
+  table.cmp th,table.cmp td{padding:.85rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--mist2)}
+  table.cmp thead th{background:var(--navy);color:#fff;font-family:var(--serif);font-weight:600;font-size:.95rem}
+  table.cmp tbody th{background:var(--mist);color:var(--navy);font-weight:700;width:20%}
+  table.cmp tr:last-child td,table.cmp tr:last-child th{border-bottom:0}
+
+  /* case steps */
+  .steps{counter-reset:step;margin:1.3rem 0}
+  .step{background:var(--paper);border-radius:12px;padding:1.2rem 1.3rem 1.2rem 3.4rem;position:relative;margin-bottom:.9rem;box-shadow:0 3px 12px rgba(0,45,16,.08)}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:1.2rem;width:1.7rem;height:1.7rem;background:var(--borgona);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:.95rem}
+  .step h4{font-size:1.02rem;color:var(--navy);margin-bottom:.35rem;font-family:var(--sans);font-weight:700}
+  .step p{font-size:.9rem;margin-bottom:.4rem}
+
+  .redacted{background:var(--navy);color:var(--navy);border-radius:3px;padding:0 .4rem;font-family:monospace;font-size:.82em;letter-spacing:.05em;user-select:none}
+  .ph{background:var(--mist2);color:var(--navy-soft);border-radius:4px;padding:.05rem .4rem;font-family:monospace;font-size:.84em;font-weight:600}
+
+  .confbanner{background:#FBF6E9;border:1px solid #E7D9B0;border-radius:10px;padding:.85rem 1.1rem;font-size:.85rem;color:#7a6428;margin-bottom:1.6rem;display:flex;gap:.7rem;align-items:flex-start}
+  .confbanner b{color:#6a561f}
+
+  /* nav buttons */
+  .pagenav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--mist2)}
+  .pagenav button{appearance:none;border:1px solid var(--navy-soft);background:#fff;color:var(--navy);font-family:var(--sans);font-weight:600;font-size:.9rem;padding:.7rem 1.2rem;border-radius:8px;cursor:pointer;transition:.16s;display:flex;align-items:center;gap:.5rem}
+  .pagenav button:hover:not(:disabled){background:var(--navy);color:#fff}
+  .pagenav button:disabled{opacity:.35;cursor:default}
+  .pagenav button.next{margin-left:auto}
+
+  footer.foot{text-align:center;color:var(--slate);font-size:.78rem;padding:2rem 1rem;border-top:1px solid var(--mist2);margin-top:2rem}
+  footer.foot .brand-f{font-family:var(--serif);font-style:italic;color:var(--navy)}
+
+  ul.clean{list-style:none;margin:.6rem 0 1rem}
+  ul.clean li{padding-left:1.4rem;position:relative;margin-bottom:.55rem;font-size:.94rem}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.55rem;width:.5rem;height:.5rem;background:var(--gold);border-radius:50%}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <img class="brand-logo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADwAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD43ooorhPlwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKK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" alt="Schütte & Delsol Abogados">
+    <div class="confmark">Uso interno · Confidencial</div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Secciones de la presentación">
+  <div class="tabs-inner">
+    <button class="tab active" role="tab" data-panel="p0"><span class="num">00</span> Inicio</button>
+    <button class="tab" role="tab" data-panel="p1"><span class="num">01</span> La autonomía</button>
+    <button class="tab" role="tab" data-panel="p2"><span class="num">02</span> Límites SCJN</button>
+    <button class="tab" role="tab" data-panel="p3"><span class="num">03</span> Tres figuras</button>
+    <button class="tab" role="tab" data-panel="p4"><span class="num">04</span> Caso práctico</button>
+    <button class="tab" role="tab" data-panel="p5"><span class="num">05</span> Cierre</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============ INICIO ============ -->
+  <section class="panel active" id="p0" role="tabpanel">
+    <div class="hero">
+      <div class="eyebrow">Material de apoyo · Plática jurídica</div>
+      <h1 class="display">Extinción de dominio:<br>la autonomía frente al proceso penal</h1>
+      <p>La ley persigue bienes de origen o destinación ilícita, pero declara autónoma la acción respecto del proceso penal. El eje de esta sesión es una sola pregunta.</p>
+      <p class="q">¿Puede haber ilicitud sin ilícito acreditado? Si la respuesta honesta es no, la autonomía sustantiva es una ficción procesal.</p>
+    </div>
+
+    <div class="grid c3">
+      <div class="card"><h4>La tesis</h4><p>Distinguir la autonomía <strong>procesal</strong> (defendible) de la <strong>sustantiva</strong> (donde está el abuso). La primera no exige proceso penal en curso; la segunda pretende prescindir del ilícito.</p></div>
+      <div class="card gold"><h4>El recorrido</h4><p>De la autonomía relativa fijada por la Corte, a los límites de la acción de inconstitucionalidad 100/2019, y a un caso práctico real de la defensa.</p></div>
+      <div class="card borgona"><h4>El público</h4><p>Abogados. El valor no está en repetir el criterio, sino en la tensión no resuelta y en cómo se litiga desde ambas trincheras.</p></div>
+    </div>
+
+    <div class="callout note">
+      <span class="label">Cómo navegar</span>
+      Usa las pestañas de arriba o los botones al pie de cada sección. La sección <strong>04 · Caso práctico</strong> reproduce un asunto real con todos los datos identificativos anonimizados.
+    </div>
+
+    <div class="pagenav">
+      <button disabled>&larr; Anterior</button>
+      <button class="next" data-go="p1">Siguiente: La autonomía &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ============ 01 LA AUTONOMÍA ============ -->
+  <section class="panel" id="p1" role="tabpanel">
+    <div class="eyebrow">Sección 01</div>
+    <h1 class="display">La autonomía relativa, no absoluta</h1>
+    <p class="lead">El artículo 22 constitucional separa el juicio de extinción del proceso penal. Pero esa separación tiene un límite que la propia Corte fijó.</p>
+
+    <div class="grid c2">
+      <div class="card navy">
+        <h4>Autonomía procesal</h4>
+        <p class="tagline">Lo defendible</p>
+        <p>La acción de extinción puede ejercerse aun cuando no exista sentencia penal, siempre que existan elementos suficientes de que el hecho ilícito ocurrió.</p>
+        <ul class="clean">
+          <li>Jueces distintos: uno decide responsabilidad penal; otro, derechos patrimoniales.</li>
+          <li>Normatividad y desarrollo procesal propios de cada juicio.</li>
+        </ul>
+      </div>
+      <div class="card borgona">
+        <h4>Autonomía sustantiva</h4>
+        <p class="tagline">Lo cuestionable</p>
+        <p>Pretender que la extinción prescinda por completo del ilícito. Ahí es donde la autonomía se usa para sancionar patrimonio con un estándar inferior al penal.</p>
+        <ul class="clean">
+          <li>El vínculo con el hecho ilícito no desaparece: es su denominador común.</li>
+          <li>La calificación del cuerpo del delito mantiene vinculación total entre ambos jueces.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout tesis">
+      <span class="label">Jurisprudencia obligatoria</span>
+      <p style="margin-bottom:.5rem"><strong>1a./J. 21/2015</strong> (registro digital <strong>2008879</strong>), Primera Sala, Décima Época, Gaceta del SJF, Libro 17, abril de 2015, Tomo I: <em>«Extinción de dominio. La autonomía a que se refiere el artículo 22 de la Constitución… entre el procedimiento relativo y el penal no es absoluta, sino relativa.»</em></p>
+      <p style="margin-bottom:0">El criterio sostiene que el juez de extinción debe sujetarse a la decisión del juez penal cuando este concluye que los elementos del cuerpo del delito no quedaron acreditados. Es decir: presupone al menos una calificación judicial penal sobre la existencia del delito.</p>
+    </div>
+
+    <div class="pagenav">
+      <button data-go="p0">&larr; Inicio</button>
+      <button class="next" data-go="p2">Siguiente: Límites SCJN &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ============ 02 LÍMITES SCJN ============ -->
+  <section class="panel" id="p2" role="tabpanel">
+    <div class="eyebrow">Sección 02</div>
+    <h1 class="display">El límite lo fijó la Corte: AI 100/2019</h1>
+    <p class="lead">La autonomía no es un cheque en blanco. La acción de inconstitucionalidad 100/2019 delimitó hasta dónde llega, al invalidar porciones concretas de la Ley Nacional.</p>
+
+    <div class="callout note" style="margin-bottom:1.6rem">
+      Promovida por la CNDH · resuelta por el Pleno en junio de 2021 · publicada en el DOF el <strong>6 de enero de 2022</strong> · sin efectos retroactivos a procedimientos en curso.
+    </div>
+
+    <div class="grid c2">
+      <div class="card borgona">
+        <h4>Porciones invalidadas</h4>
+        <div class="kv"><b>Art. 7, fr. IV.</b> Permitía extinguir bienes de procedencia lícita.</div>
+        <div class="kv"><b>Art. 7 fr. V y art. 2 fr. XIV (porciones).</b> El 22 constitucional solo procede cuando no se acredita la legítima procedencia.</div>
+        <div class="kv"><b>Art. 9 (íntegro).</b> Excedía el marco del 22 constitucional.</div>
+        <div class="kv"><b>Arts. 126 párr. 4 y 214 párr. 1 (porciones).</b> Exigían el conocimiento o mala fe del tercero. La Corte: el 22 no exige elemento subjetivo.</div>
+      </div>
+      <div class="card green">
+        <h4>Validez reconocida</h4>
+        <div class="kv"><b>Art. 7 fr. I y II (porciones).</b> Bienes de origen ilícito, ocultados o mezclados.</div>
+        <div class="kv"><b>Art. 7 fr. V (subsistente).</b> Bienes utilizados por un tercero para cometer ilícitos.</div>
+        <div class="kv"><b>Arts. 11, 15, 16 fr. II, 177.</b> Prescripción de destinación ilícita, medidas y reglas procesales.</div>
+        <div class="kv" style="margin-top:.7rem;color:var(--green)"><b>Lectura estratégica.</b> La autonomía sobrevivió como diseño. Cayó pretender extinguir bienes lícitos y exigir elemento subjetivo.</div>
+      </div>
+    </div>
+
+    <div class="pagenav">
+      <button data-go="p1">&larr; La autonomía</button>
+      <button class="next" data-go="p3">Siguiente: Tres figuras &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ============ 03 TRES FIGURAS ============ -->
+  <section class="panel" id="p3" role="tabpanel">
+    <div class="eyebrow">Sección 03</div>
+    <h1 class="display">Tres figuras que se confunden</h1>
+    <p class="lead">En la práctica se usan como sinónimos y no lo son. La diferencia clave es el estándar de prueba.</p>
+
+    <table class="cmp">
+      <thead>
+        <tr><th></th><th>Extinción de dominio</th><th>Decomiso</th><th>Aseguramiento</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Naturaleza</th><td>Acción autónoma, civil/patrimonial, real.</td><td>Consecuencia penal accesoria a la condena.</td><td>Medida cautelar provisional.</td></tr>
+        <tr><th>¿Depende de condena?</th><td>No. Autonomía relativa del proceso penal.</td><td>Sí. Deriva de la sentencia.</td><td>No. Es previa y provisional.</td></tr>
+        <tr><th>Estándar</th><td>Preponderancia (civil), sobre hechos de raíz penal.</td><td>Más allá de toda duda razonable.</td><td>Indicios / apariencia del buen derecho.</td></tr>
+        <tr><th>Momento</th><td>Autónomo; imprescriptible en bienes de origen ilícito.</td><td>Al dictarse sentencia.</td><td>Durante investigación o proceso.</td></tr>
+        <tr><th>Efecto</th><td>Pérdida definitiva sin contraprestación.</td><td>Pérdida como pena.</td><td>Indisponibilidad temporal; reversible.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout tesis">
+      <span class="label">El punto crítico</span>
+      La extinción sanciona patrimonio de raíz penal con preponderancia de prueba: un estándar inferior al que exigiría condenar a la persona por ese mismo hecho.
+    </div>
+
+    <div class="pagenav">
+      <button data-go="p2">&larr; Límites SCJN</button>
+      <button class="next" data-go="p4">Siguiente: Caso práctico &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ============ 04 CASO PRÁCTICO ============ -->
+  <section class="panel" id="p4" role="tabpanel">
+    <div class="eyebrow">Sección 04 · Estudio de caso</div>
+    <h1 class="display">Cómo se ve la teoría en un litigio real</h1>
+
+    <div class="confbanner">
+      <span>&#9888;</span>
+      <div><b>Datos anonimizados.</b> La razón social, los nombres de las personas y los folios fiscales del asunto original se han suprimido o sustituido por marcadores. Los hechos, fechas y fundamentos se conservan porque son el valor didáctico del caso.</div>
+    </div>
+
+    <p class="lead">Alegato de la defensa en un juicio de extinción de dominio sobre numerario asegurado. La teoría del caso se apoya en tres pilares.</p>
+
+    <h2 class="section">Los hechos, en breve</h2>
+    <p>La Fiscalía federal ejerce acción de extinción sobre numerario asegurado a dos personas <span class="ph">[REPRESENTADO 1]</span> y <span class="ph">[REPRESENTADO 2]</span> durante su traslado. El dinero pertenece a una persona moral <span class="ph">[EMPRESA]</span>, no a las personas aseguradas, quienes declararon que solo lo transportaban para el pago de nómina por encargo de un tercero <span class="ph">[TERCERO]</span>.</p>
+
+    <h2 class="section">Los tres pilares del alegato</h2>
+    <div class="steps">
+      <div class="step">
+        <h4>Falta de certeza y seguridad jurídica</h4>
+        <p>La Fiscalía calificó como «comparecencia» del apoderado de <span class="ph">[EMPRESA]</span> lo que fue un simple escrito, sin acuerdo, sin cita ni ratificación ante el MP.</p>
+        <p>Ello incumple el <strong>artículo 190, último párrafo, de la Ley Nacional de Extinción de Dominio</strong>: obligación de citar al titular del bien antes de la demanda, para que justifique la legítima procedencia.</p>
+        <p>Se invoca el <strong>artículo 8 de la Convención Americana</strong> (garantías judiciales): derecho a ser oído y comunicación previa y detallada.</p>
+      </div>
+      <div class="step">
+        <h4>Non bis in idem: doble investigación</h4>
+        <p>Los mismos hechos se sometieron a dos investigaciones paralelas: la carpeta penal —donde sí comparecieron las partes y se acreditó la licitud— y la de extinción de dominio en la unidad especializada.</p>
+        <p>Se apoya en el Acuerdo <span class="ph">A/016/19</span> del Fiscal General (organización de la unidad de extinción), cuyo punto Quinto obliga a informar en 48 horas. La Fiscalía dio vista sin certeza de esa posibilidad, pese a contar ya con documentales que confirmaban la licitud.</p>
+        <p>Se citó el <strong>artículo 400 bis, fracción I, del Código Penal Federal</strong> como base del no ejercicio de la acción penal.</p>
+      </div>
+      <div class="step">
+        <h4>Autonomía relativa y deber de desistimiento</h4>
+        <p>El asunto nunca llegó a un juez penal: se resolvió en sede ministerial con un <strong>no ejercicio de la acción penal (NEAP)</strong>. Falta así el presupuesto que la jurisprudencia exige: una calificación judicial penal sobre la existencia del delito.</p>
+        <p>Se apoya en la jurisprudencia <strong>1a./J. 21/2015</strong> (registro <strong>2008879</strong>) sobre autonomía relativa, y en el <strong>artículo 10 de la Ley Nacional de Extinción de Dominio</strong>: la representación social puede desistirse antes de sentencia definitiva.</p>
+      </div>
+    </div>
+
+    <h2 class="section">Cronología procesal</h2>
+    <div class="tl-line">
+      <div class="tl-item"><div class="date">28 feb 2023</div><p>Se ejerce la acción de extinción de dominio.</p></div>
+      <div class="tl-item"><div class="date">15 mar 2023</div><p>Se admite la demanda.</p></div>
+      <div class="tl-item" style="border-top-color:var(--green)"><div class="date">24 jul 2023</div><p>Se determina el no ejercicio de la acción penal (NEAP).</p></div>
+      <div class="tl-item" style="border-top-color:var(--borgona)"><div class="date">25 jun 2024</div><p>Se notifica el NEAP a la defensa. Prueba superveniente por hecho novedoso.</p></div>
+    </div>
+
+    <div class="callout tesis">
+      <span class="label">El eje que une teoría y caso</span>
+      La Fiscalía probó la existencia y autenticidad del numerario, no su procedencia ilícita. La defensa acreditó el origen lícito desde la investigación penal —y por eso se dictó el NEAP—. Sin calificación judicial penal del delito, falta el presupuesto de la autonomía relativa: el bien no puede ser instrumento, objeto ni producto de un delito que nunca se acreditó ante un juez.
+    </div>
+
+    <div class="pagenav">
+      <button data-go="p3">&larr; Tres figuras</button>
+      <button class="next" data-go="p5">Siguiente: Cierre &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ============ 05 CIERRE ============ -->
+  <section class="panel" id="p5" role="tabpanel">
+    <div class="eyebrow">Sección 05</div>
+    <h1 class="display">La autonomía es procesal, no sustantiva</h1>
+
+    <div class="grid c3">
+      <div class="card"><h4>Lo defendible</h4><p>No exigir un proceso penal en curso para ejercer la acción de extinción.</p></div>
+      <div class="card borgona"><h4>Lo cuestionable</h4><p>Extinguir patrimonio de raíz penal con estándar civil de preponderancia.</p></div>
+      <div class="card gold"><h4>La vía</h4><p>Atacar la autonomía sustantiva por debido proceso, sin negar la procesal.</p></div>
+    </div>
+
+    <div class="callout tesis" style="font-size:1.05rem">
+      <span class="label">Tesis de autor</span>
+      El litigio útil no niega la autonomía procesal: ataca la sustantiva por la vía del debido proceso. El caso lo confirma: sin calificación judicial penal del delito, el presupuesto de la extinción se desvanece.
+    </div>
+
+    <div class="pagenav">
+      <button data-go="p4">&larr; Caso práctico</button>
+      <button class="next" data-go="p0">Volver al inicio &#8635;</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p><span class="brand-f">Schütte &amp; Delsol</span> · Material de apoyo para plática jurídica · Uso interno y confidencial</p>
+  <p style="margin-top:.4rem;font-size:.72rem">Datos del caso anonimizados. Fecha de corte de fuentes: febrero de 2026.</p>
+</footer>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function activate(id){
+    panels.forEach(function(p){ p.classList.toggle('active', p.id===id); });
+    tabs.forEach(function(t){ t.classList.toggle('active', t.dataset.panel===id); });
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ activate(t.dataset.panel); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ activate(b.dataset.go); });
+  });
+  // keyboard: left/right arrows move between tabs when a tab is focused
+  document.querySelector('nav.tabs').addEventListener('keydown', function(e){
+    var i = tabs.findIndex(function(t){return t.classList.contains('active');});
+    if(e.key==='ArrowRight' && i<tabs.length-1){ tabs[i+1].focus(); activate(tabs[i+1].dataset.panel); }
+    if(e.key==='ArrowLeft' && i>0){ tabs[i-1].focus(); activate(tabs[i-1].dataset.panel); }
+  });
+})();
+</script>
+</body>
+</html>
